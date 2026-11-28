@@ -2,13 +2,83 @@
   "sections": {
     "hero": {
       "type": "shade-hero",
+      "blocks": {
+        "p1": {
+          "type": "pill",
+          "settings": {
+            "text": "Delivery across Pakistan"
+          }
+        },
+        "p2": {
+          "type": "pill",
+          "settings": {
+            "text": "Prescription-ready frames"
+          }
+        },
+        "p3": {
+          "type": "pill",
+          "settings": {
+            "text": "Pay online at checkout"
+          }
+        },
+        "k1": {
+          "type": "category",
+          "settings": {
+            "collection": "sunglasses",
+            "label": "Sunglasses"
+          }
+        },
+        "k2": {
+          "type": "category",
+          "settings": {
+            "collection": "eyeglasses",
+            "label": "Eyeglasses"
+          }
+        },
+        "k3": {
+          "type": "category",
+          "settings": {
+            "collection": "clip-on-glasses",
+            "label": "Clip-on glasses"
+          }
+        },
+        "k4": {
+          "type": "category",
+          "settings": {
+            "collection": "kids-glasses",
+            "label": "Kids glasses"
+          }
+        },
+        "k5": {
+          "type": "category",
+          "settings": {
+            "collection": "contact-lenses",
+            "label": "Contact lenses"
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "k1",
+        "k2",
+        "k3",
+        "k4",
+        "k5"
+      ],
       "settings": {
-        "heading": "Find your shade.",
-        "text": "Sunglasses in every lens colour and frame shape, plus prescription frames and clip-ons from our Gujar Khan shop.",
-        "primary_label": "Shop sunglasses",
-        "primary_url": "/collections/sunglasses",
-        "secondary_label": "Pick by lens colour",
-        "collection": "sunglasses"
+        "collection": "sunglasses",
+        "heading": "See the day clearly.",
+        "text": "Sunglasses, prescription frames and lenses from our Gujar Khan shop, delivered across Pakistan.",
+        "label_category": "I'm shopping for",
+        "label_shape": "Frame shape",
+        "any_shape": "Any shape",
+        "shapes": "Aviator, Wayfarer, Round, Square, Rectangle, Cat-Eye, Geometric, Oval, Browline",
+        "label_lens": "Lens colour",
+        "any_lens": "Any colour",
+        "lenses": "Dark Gray, Brown, Dark Green, Gray, Brown Gradient, Gray Gradient, Purple-Gray Gradient, Blue Mirror, Silver Mirror, Yellow",
+        "button_label": "Show frames"
       }
     },
     "promise": {
@@ -341,19 +411,41 @@
         "cta_button": "Contact support",
         "cta_url": "/pages/contact"
       }
+    },
+    "best": {
+      "type": "shade-products",
+      "settings": {
+        "heading": "Best sellers",
+        "text": "The shapes people ask for most: aviators, wayfarers, round and browline.",
+        "collection": "best-sellers",
+        "limit": 8,
+        "link_label": "Shop best sellers"
+      }
+    },
+    "newin": {
+      "type": "shade-products",
+      "settings": {
+        "heading": "New arrivals",
+        "text": "Just in at the shop, from cat-eyes to rose-gold aviators.",
+        "collection": "new-arrivals",
+        "limit": 8,
+        "link_label": "Shop new arrivals"
+      }
     }
   },
   "order": [
     "hero",
-    "promise",
     "picker",
     "sun",
     "cats",
+    "best",
     "clip",
     "eye",
     "guide",
+    "newin",
     "kids",
     "contacts",
+    "promise",
     "faq"
   ]
 }
