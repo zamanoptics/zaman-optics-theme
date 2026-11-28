@@ -260,14 +260,16 @@
           "type": "category",
           "settings": {
             "collection": "sunglasses",
-            "caption": "Every lens colour"
+            "caption": "Every lens colour",
+            "product": "zaman-gold-and-brown-aviator-metal-mens-sunglasses-brown-gradient-lens-model-098"
           }
         },
         "c2": {
           "type": "category",
           "settings": {
             "collection": "eyeglasses",
-            "caption": "Prescription ready"
+            "caption": "Prescription ready",
+            "product": "zaman-red-and-tortoise-cat-eye-plastic-womens-eyeglasses-model-262"
           }
         },
         "c3": {
@@ -281,7 +283,8 @@
           "type": "category",
           "settings": {
             "collection": "kids-glasses",
-            "caption": "Sized for children"
+            "caption": "Sized for children",
+            "product": "zaman-blue-round-plastic-kids-eyeglasses-model-018"
           }
         },
         "c5": {
@@ -439,10 +442,10 @@
     "sun",
     "cats",
     "best",
+    "newin",
     "clip",
     "eye",
     "guide",
-    "newin",
     "kids",
     "contacts",
     "promise",
