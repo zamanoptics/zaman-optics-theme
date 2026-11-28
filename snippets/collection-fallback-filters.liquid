@@ -9,9 +9,9 @@
   @param {boolean} [show_price] - Legacy argument; native price filters are required.
 {% enddoc %}
 {% liquid
-  assign groups = 'Shape:|Frame shape|filter.p.m.custom.frame_shape,Material:|Material|filter.p.m.custom.material,Gender:|Gender|filter.p.m.custom.gender,Size:|Size|filter.p.m.custom.size' | split: ','
+  assign groups = 'Brand:|Brand|filter.p.vendor,Shape:|Frame shape|filter.p.m.custom.frame_shape,Lens:|Lens colour|filter.p.tag.lens,Color:|Frame colour|filter.v.option.color,Material:|Material|filter.p.m.custom.material,Rim:|Rim|filter.p.tag.rim,Gender:|Gender|filter.p.m.custom.gender,Size:|Size|filter.p.m.custom.size' | split: ','
   if collection.handle contains 'contact' or collection.handle contains 'lens-care'
-    assign groups = 'Brand:|Brand|filter.p.vendor,LensType:|Lens type|filter.p.m.custom.lens_type,Replacement:|Replacement schedule|filter.p.m.custom.replacement_schedule,Color:|Colour|filter.v.option.color' | split: ','
+    assign groups = 'Brand:|Brand|filter.p.vendor,Lens Type:|Lens type|filter.p.m.custom.lens_type,Wear Type:|Wear schedule|filter.p.m.custom.replacement_schedule,Tone:|Tone|filter.p.m.custom.tone,Power Range:|Power range|filter.p.tag.power,Color:|Colour|filter.v.option.color' | split: ','
   endif
 %}
 {% for group in groups %}
@@ -49,7 +49,7 @@
     {% endcapture %}
     {% assign items = items | strip %}
     {% if items != blank %}
-      <details class="zcf-group" open><summary class="zcf-title"><span>{{ parts[1] }}</span><span class="zcf-chevron">{% render 'zaman-premium-icon', icon: 'chevron-down', size: 14 %}</span></summary><ul class="zcf-list">{{ items }}</ul></details>
+      <details class="zcf-group"{% if prefix == 'Brand:' or prefix == 'Shape:' or prefix == 'Lens:' or prefix == 'Lens Type:' %} open{% endif %}><summary class="zcf-title"><span>{{ parts[1] }}</span><span class="zcf-chevron">{% render 'zaman-premium-icon', icon: 'chevron-down', size: 14 %}</span></summary><ul class="zcf-list">{{ items }}</ul></details>
     {% endif %}
   {% endunless %}
 {% endfor %}

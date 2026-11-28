@@ -50,6 +50,9 @@
       </div>
     </details>
     <details open class="zo-drawer__group"><summary>Shop eyewear {% render 'zaman-premium-icon', icon: 'chevron-down', size: 16 %}</summary><div class="zo-drawer__links">{% render 'zaman-shop-links' %}<a href="{{ routes.all_products_collection_url }}">All Products</a><a href="{{ routes.collections_url }}">All Collections</a></div></details>
+    {%- if shop.vendors.size > 1 -%}
+      <details class="zo-drawer__group"><summary>Shop by brand {% render 'zaman-premium-icon', icon: 'chevron-down', size: 16 %}</summary><div class="zo-drawer__links">{%- for vendor in shop.vendors -%}<a href="{{ vendor | url_for_vendor }}">{{ vendor | escape }}</a>{%- endfor -%}</div></details>
+    {%- endif -%}
     {% if section.settings.menu != blank %}
       {% for link in section.settings.menu.links %}
         {% if link.links != blank %}

@@ -272,3 +272,16 @@ body .product__info-container .price--on-sale s.price-item--regular { font-size:
 body .product__title h1, body .product__title > * { font-weight: 400 !important; letter-spacing: -0.035em !important; }
 body .product__text.caption-with-letter-spacing { color: var(--cs-meta) !important; letter-spacing: 0.08em; font-weight: 600; }
 .sh-card__spec > span { margin-inline: 5px; }
+
+/* Finder dropdown arrow: drawn on the field so other select styles can't hide it */
+.cs-finder__field { position: relative; }
+.cs-finder__field::after { content: ""; position: absolute; right: 18px; bottom: 21px; width: 7px; height: 7px; border-right: 1.6px solid var(--cs-ink); border-bottom: 1.6px solid var(--cs-ink); transform: rotate(45deg); pointer-events: none; }
+.cs-finder__field:hover::after { border-color: var(--cs-teal); }
+
+/* Prescription product form: same button roles as the standard product page */
+body .zpf-btn-cart { background: var(--cs-teal) !important; color: var(--cs-white) !important; border: 1px solid var(--cs-teal) !important; border-radius: var(--cs-r) !important; box-shadow: none !important; }
+body .zpf-btn-cart:hover:not([disabled]) { background: var(--cs-ink) !important; border-color: var(--cs-ink) !important; }
+body .zpf-btn-buy { background: transparent !important; color: var(--cs-teal) !important; border: 1px solid var(--cs-teal) !important; border-radius: var(--cs-r) !important; box-shadow: none !important; }
+body .zpf-btn-buy:hover:not([disabled]) { background: var(--cs-teal) !important; color: var(--cs-white) !important; }
+body .zpf-btn-cart span, body .zpf-btn-buy span { color: inherit !important; }
+body .zpf-btn-cart[disabled], body .zpf-btn-buy[disabled] { background: var(--cs-field) !important; border-color: var(--cs-field) !important; color: var(--cs-ink) !important; }

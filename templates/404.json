@@ -1,1 +1,86 @@
-{"sections":{"main":{"type":"main-404","settings":{}}},"order":["main"]}
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-404",
+      "settings": {}
+    },
+    "category_grid_Et8Bp6": {
+      "type": "category-grid",
+      "blocks": {
+        "category_T3cUff": {
+          "type": "category",
+          "settings": {
+            "category_name": "Eyeglasses",
+            "category_subtitle": "Prescription Frames",
+            "category_link": "/collections/eyeglasses"
+          }
+        },
+        "category_U6gj3d": {
+          "type": "category",
+          "settings": {
+            "category_name": "Sunglasses",
+            "category_subtitle": "UV Protection",
+            "category_link": "/collections/sunglasses"
+          }
+        },
+        "category_wmKViY": {
+          "type": "category",
+          "settings": {
+            "category_name": "Blue Light Glasses",
+            "category_subtitle": "Screen Protection",
+            "category_link": "/collections/blue-light-glasses"
+          }
+        },
+        "category_kkE6yX": {
+          "type": "category",
+          "settings": {
+            "category_name": "Kids Glasses",
+            "category_subtitle": "For Ages 4–16",
+            "category_link": "/collections/kids-glasses"
+          }
+        },
+        "category_nkeVVw": {
+          "type": "category",
+          "settings": {
+            "category_name": "New Arrivals",
+            "category_subtitle": "Just Landed",
+            "category_link": "/collections/all?sort_by=created-descending"
+          }
+        },
+        "category_ENDYLP": {
+          "type": "category",
+          "settings": {
+            "category_name": "Best Sellers",
+            "category_subtitle": "Most Popular",
+            "category_link": "/collections/all?sort_by=best-selling"
+          }
+        }
+      },
+      "block_order": [
+        "category_T3cUff",
+        "category_U6gj3d",
+        "category_wmKViY",
+        "category_kkE6yX",
+        "category_nkeVVw",
+        "category_ENDYLP"
+      ],
+      "name": "Shop by Category",
+      "settings": {
+        "section_title": "Shop by Category"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "category_grid_Et8Bp6"
+  ]
+}
