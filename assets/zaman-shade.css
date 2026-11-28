@@ -186,7 +186,7 @@ body .sh-card__price--sale { color: var(--cs-sale) !important; }
 /* ---------- Category tiles ---------- */
 .sh-cats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--cs-gap); margin: 32px 0 0; padding: 0; list-style: none; }
 .sh-cat { display: block; color: var(--cs-ink); }
-.sh-cat__img { display: block; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--cs-r); background: var(--cs-tile); }
+.sh-cat__img { display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--cs-r); background: var(--cs-tile); }
 .sh-cat__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s var(--cs-ease); }
 @media (hover: hover) { .sh-cat:hover .sh-cat__img img { transform: scale(1.04); } }
 .sh-cat__title { display: block; margin-top: 14px; font-family: var(--font-heading-family); font-size: 24px; letter-spacing: -0.03em; line-height: 1.1; }

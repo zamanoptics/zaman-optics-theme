@@ -7,7 +7,7 @@
     {%- for block in section.blocks -%}
       {%- assign cat = block.settings.collection -%}
       {%- if cat != blank -%}
-        {%- assign cat_img = block.settings.image | default: cat.image | default: cat.products.first.featured_image -%}
+        {%- assign cat_img = block.settings.image | default: block.settings.product.featured_image | default: cat.image | default: cat.products.first.featured_image -%}
         <li {{ block.shopify_attributes }}>
           <a class="sh-cat" href="{{ cat.url }}">
             <span class="sh-cat__img">{%- if cat_img -%}{{ cat_img | image_url: width: 720 | image_tag: widths: '320, 480, 720', sizes: '(min-width: 990px) 19vw, 46vw', loading: 'lazy', alt: '' }}{%- endif -%}</span>
@@ -33,7 +33,8 @@
         {"type": "collection", "id": "collection", "label": "Collection"},
         {"type": "text", "id": "title", "label": "Title", "info": "Defaults to the collection title."},
         {"type": "text", "id": "caption", "label": "Caption"},
-        {"type": "image_picker", "id": "image", "label": "Image", "info": "Defaults to the collection image or its first product."}
+        {"type": "product", "id": "product", "label": "Product photo", "info": "Optional. This product's main photo is used for the tile."},
+        {"type": "image_picker", "id": "image", "label": "Image", "info": "Optional. Overrides the product photo. Defaults to the collection image or its first product."}
       ]
     }
   ],
