@@ -1,33 +1,94 @@
 {% doc %}
-  Product card used by the Shade sections.
+  Clear Sight product card: photo on a matching tile, brand line, name, price.
+  The brand comes from a "Brand: X" tag, else the product vendor.
   @param {product} card_product - Product to show.
 {% enddoc %}
+{%- if card_product != blank -%}
 {%- liquid
-  assign lens_label = ''
+  assign brand = ''
+  assign shape = ''
+  assign material = ''
+  assign lens_type = ''
   for product_tag in card_product.tags
-    if product_tag contains 'Lens: '
-      assign lens_label = product_tag | remove_first: 'Lens: ' | append: ' lens'
-      break
+    if product_tag contains 'Brand: '
+      assign brand = product_tag | remove_first: 'Brand: '
+    elsif product_tag contains 'Shape: '
+      assign shape = product_tag | remove_first: 'Shape: '
+    elsif product_tag contains 'Material: '
+      assign material = product_tag | remove_first: 'Material: '
+    elsif product_tag contains 'Lens Type: '
+      assign lens_type = product_tag | remove_first: 'Lens Type: '
     endif
   endfor
-  assign short_title = card_product.title | split: ' – ' | first
-  assign meta_label = lens_label | default: card_product.type
+  if brand == blank
+    assign brand = card_product.vendor
+  endif
+
+  assign meta = shape
+  if material != blank
+    if meta != blank
+      assign meta = meta | append: ' · ' | append: material
+    else
+      assign meta = material
+    endif
+  endif
+  if meta == blank and lens_type != blank
+    assign meta = lens_type | append: ' lens'
+  endif
+
+  assign display_title = card_product.title | split: ' – Model' | first
+  assign brand_prefix = brand | append: ' '
+  assign title_start = display_title | slice: 0, brand_prefix.size
+  assign brand_word = brand | split: ' ' | first | append: ' '
+  assign word_start = display_title | slice: 0, brand_word.size
+  if title_start == brand_prefix
+    assign display_title = display_title | remove_first: brand_prefix
+  endif
+  if title_start != brand_prefix and word_start == brand_word
+    assign display_title = display_title | remove_first: brand_word
+  endif
+  assign display_title = display_title | replace: ' – ', ', '
+
+  assign on_sale = false
+  if card_product.price > 0 and card_product.compare_at_price > card_product.price
+    assign on_sale = true
+  endif
+  assign badge = ''
+  if card_product.available == false
+    assign badge = 'Sold out'
+  elsif on_sale
+    assign badge = 'Sale'
+  else
+    for c in card_product.collections
+      if c.handle == 'best-sellers'
+        assign badge = 'Best seller'
+        break
+      elsif c.handle == 'new-arrivals'
+        assign badge = 'New'
+      endif
+    endfor
+  endif
 -%}
-{%- if card_product != blank -%}
 <article class="sh-card">
-  <a class="sh-card__media" href="{{ card_product.url }}" aria-label="{{ card_product.title | escape }}">
+  <a class="sh-card__media" href="{{ card_product.url }}" tabindex="-1" aria-hidden="true">
     {%- if card_product.featured_image -%}
-      {{ card_product.featured_image | image_url: width: 800 | image_tag: class: 'sh-card__img', widths: '320, 480, 640, 800', sizes: '(min-width: 990px) 22vw, 46vw', loading: 'lazy', alt: card_product.featured_image.alt | default: short_title }}
-      {%- if card_product.images.size > 1 -%}
-        {{ card_product.images[1] | image_url: width: 800 | image_tag: class: 'sh-card__img sh-card__img--alt', widths: '320, 480, 640, 800', sizes: '(min-width: 990px) 22vw, 46vw', loading: 'lazy', alt: '' }}
-      {%- endif -%}
+      {{ card_product.featured_image | image_url: width: 900 | image_tag: class: 'sh-card__img', widths: '360, 540, 720, 900', sizes: '(min-width: 990px) 24vw, (min-width: 750px) 32vw, 48vw', loading: 'lazy', alt: '' }}
+    {%- else -%}
+      <span class="sh-card__placeholder">Photo coming soon</span>
     {%- endif -%}
-    {%- unless card_product.available -%}<span class="sh-card__badge">Sold out</span>{%- endunless -%}
+    {%- if badge != blank -%}<span class="sh-card__badge{% if badge == 'Sale' %} sh-card__badge--sale{% endif %}">{{ badge }}</span>{%- endif -%}
   </a>
   <div class="sh-card__body">
-    {%- if meta_label != blank -%}<p class="sh-card__meta">{{ meta_label | escape }}</p>{%- endif -%}
-    <h3 class="sh-card__title"><a href="{{ card_product.url }}">{{ short_title | escape }}</a></h3>
-    <p class="sh-card__price">{{ card_product.price | money }}</p>
+    <p class="sh-card__meta"><span class="sh-card__brand">{{ brand | escape }}</span>{%- if meta != blank -%}<span class="sh-card__spec">{{ meta | escape | replace: ' · ', '<span aria-hidden="true"> · </span>' }}</span>{%- endif -%}</p>
+    <h3 class="sh-card__title"><a href="{{ card_product.url }}">{{ display_title | escape }}</a></h3>
+    <p class="sh-card__price{% if on_sale %} sh-card__price--sale{% endif %}">
+      {%- if card_product.price == 0 -%}
+        Price on request
+      {%- else -%}
+        {%- if card_product.price_varies -%}From {% endif -%}{{ card_product.price | money_without_trailing_zeros }}
+        {%- if on_sale -%}<s class="sh-card__compare"><span class="visually-hidden">Was </span>{{ card_product.compare_at_price | money_without_trailing_zeros }}</s>{%- endif -%}
+      {%- endif -%}
+    </p>
   </div>
 </article>
 {%- endif -%}

@@ -4,22 +4,22 @@
    ========================================================= */
 
 :root {
-  --zaman-font-body: "SF Pro Text", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --zaman-font-heading: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --zaman-font-body: var(--font-body-family);
+  --zaman-font-heading: var(--font-heading-family);
   --zaman-accent: #0F766E;
-  --zaman-accent-dark: #0B5F59;
+  --zaman-accent-dark: #14201f;
   --zaman-accent-soft: #f5f5f7;
-  --zaman-black: #1d1d1f;
+  --zaman-black: #14201f;
   --zaman-charcoal: #424245;
-  --zaman-muted: #6e6e73;
-  --zaman-border: #e8e8ed;
+  --zaman-muted: #4a5553;
+  --zaman-border: #e2e6e5;
   --zaman-border-strong: #d2d2d7;
-  --zaman-surface: #f5f5f7;
+  --zaman-surface: #f3f2ef;
   --zaman-surface-warm: #fbfbfd;
   --zaman-white: #ffffff;
   --zaman-success: #168a45;
   --zaman-error: #c83b2b;
-  --zaman-radius: 10px;
+  --zaman-radius: 8px;
   --zaman-radius-large: 16px;
   --zaman-shadow-sm: none;
   --zaman-shadow-md: 0 10px 28px rgba(0, 0, 0, 0.06);
@@ -37,8 +37,6 @@
   --border-radius-button: var(--zaman-radius);
   --border-radius-input: var(--zaman-radius);
 
-  --font-body-family: var(--zaman-font-body);
-  --font-heading-family: var(--zaman-font-heading);
   --font-body-weight: 400;
   --font-body-weight-bold: 700;
   --font-heading-weight: 700;
@@ -87,9 +85,9 @@ h6,
 .h5 {
   font-family: var(--zaman-font-heading) !important;
   color: var(--zaman-black) !important;
-  letter-spacing: 0 !important;
-  line-height: 1.12;
-  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  font-weight: 400;
 }
 
 p,

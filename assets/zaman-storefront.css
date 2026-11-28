@@ -1,11 +1,11 @@
 /* Storefront components are namespaced to avoid Dawn card/grid collisions. */
 :root {
-  --zo-ink: #1d1d1f;
-  --zo-muted: #62676a;
+  --zo-ink: #14201f;
+  --zo-muted: #4a5553;
   --zo-accent: #0f766e;
-  --zo-line: #e1e4e5;
-  --zo-surface: #f5f6f7;
-  --zo-gutter: 48px;
+  --zo-line: #e2e6e5;
+  --zo-surface: #f3f2ef;
+  --zo-gutter: 40px;
   --zo-width: 1440px;
 }
 .zo-container { width: 100%; max-width: var(--zo-width); padding-inline: var(--zo-gutter); margin-inline: auto; }

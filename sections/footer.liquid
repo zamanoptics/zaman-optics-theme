@@ -12,7 +12,7 @@
   <div class="footer-custom__content">
     <section class="footer-custom__brand-panel" aria-label="Zaman Optics store information">
       <div>
-        <a href="{{ routes.root_url }}" class="footer-custom__brand-name">Zaman Optics</a>
+        <a href="{{ routes.root_url }}" class="footer-custom__brand-name" aria-label="Zaman Optics home">{% render 'zaman-logo' %}</a>
         <p class="footer-custom__tagline">
           Thoughtfully selected eyewear, prescription lens support, and local optical care from Gujar Khan.
         </p>
@@ -41,6 +41,8 @@
         <h2 class="footer-custom__column-title">Discover</h2>
         <ul class="footer-custom__link-list">
           <li><a href="/collections/all">All Products</a></li>
+          <li><a href="/collections/new-arrivals">New Arrivals</a></li>
+          <li><a href="/collections/best-sellers">Best Sellers</a></li>
           <li><a href="/pages/lens-guide">Lens Guide</a></li>
           <li><a href="/pages/size-guide">Size Guide</a></li>
         </ul>
