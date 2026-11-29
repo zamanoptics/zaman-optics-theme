@@ -1,0 +1,51 @@
+{% doc %}
+  Quick-pick row under the collection title: frame shapes (or lens types for contact lenses).
+  Links use Shopify tag filtering, e.g. /collections/sunglasses/shape-aviator.
+  @param current_tags - The collection's active tags.
+  @param {string} [sort_by] - Current sort, kept when switching shape.
+{% enddoc %}
+{%- liquid
+  assign prefix = 'Shape:'
+  assign is_lens = false
+  if collection.handle contains 'contact' or collection.handle contains 'lens-care'
+    assign prefix = 'Lens Type:'
+    assign is_lens = true
+  endif
+  assign query = ''
+  if sort_by != blank and sort_by != collection.default_sort_by
+    assign query = '?sort_by=' | append: sort_by
+  endif
+  assign any_active = false
+  for tag in current_tags
+    assign start = tag | slice: 0, prefix.size
+    if start == prefix
+      assign any_active = true
+    endif
+  endfor
+  assign pill_count = 0
+  for tag in collection.all_tags
+    assign start = tag | slice: 0, prefix.size
+    if start == prefix
+      assign pill_count = pill_count | plus: 1
+    endif
+  endfor
+-%}
+{%- if pill_count > 1 -%}
+  <nav class="zcoll-pills" aria-label="{% if is_lens %}Lens types{% else %}Frame shapes{% endif %}">
+    <ul class="zcoll-pills__list">
+      <li><a class="zcoll-pill{% unless any_active %} is-active{% endunless %}" href="{{ collection.url }}{{ query }}"{% unless any_active %} aria-current="page"{% endunless %}><span class="zcoll-pill__label">All {% if is_lens %}lenses{% else %}shapes{% endif %}</span></a></li>
+      {%- for tag in collection.all_tags -%}
+        {%- assign start = tag | slice: 0, prefix.size -%}
+        {%- if start == prefix -%}
+          {%- assign label = tag | remove_first: prefix | strip -%}
+          {%- assign active = false -%}
+          {%- if current_tags contains tag -%}{%- assign active = true -%}{%- endif -%}
+          <li><a class="zcoll-pill{% if active %} is-active{% endif %}" href="{% if active %}{{ collection.url }}{% else %}{{ collection.url }}/{{ tag | handleize }}{% endif %}{{ query }}"{% if active %} aria-current="page"{% endif %}>
+            {%- unless is_lens %}{% render 'zaman-shape-glyph', shape: label %}{% endunless -%}
+            <span class="zcoll-pill__label">{{ label | escape }}</span>
+          </a></li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </nav>
+{%- endif -%}
