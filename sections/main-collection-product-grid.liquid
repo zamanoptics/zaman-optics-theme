@@ -11,20 +11,23 @@
   assign has_size_filter = false
 -%}
 
-{%- paginate collection.products by 12 -%}
+{%- paginate collection.products by 24 -%}
 
 <div class="zcoll-hero">
   <div class="zcoll-hero-inner">
     <nav class="zcoll-breadcrumb" aria-label="Breadcrumb">
       <a href="{{ routes.root_url }}">Home</a>
-      <span>/</span>
-      <span>{{ collection.title }}</span>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ collection.title }}</span>
     </nav>
-    <h1 class="zcoll-hero-title">{{ collection.title }}</h1>
+    <div class="zcoll-hero-row">
+      <h1 class="zcoll-hero-title">{{ collection.title }}</h1>
+      <span class="zcoll-hero-count">{{ collection.products_count }} {% if collection.products_count == 1 %}style{% else %}styles{% endif %}</span>
+    </div>
     {% if collection.description != blank %}
       <div class="zcoll-hero-desc rte">{{ collection.description }}</div>
     {% endif %}
-    <span class="zcoll-hero-count">{{ collection.products_count }} Products</span>
+    {% render 'zaman-collection-pills', current_tags: current_tags, sort_by: sort_by %}
   </div>
 </div>
 
@@ -67,7 +70,24 @@
             {% endif %}
           {% endif %}
 
-          <details class="zcf-group" open>
+          {%- liquid
+            assign visible_values = 0
+            for value in filter.values
+              if value.count > 0 or value.active
+                assign visible_values = visible_values | plus: 1
+              endif
+            endfor
+            assign filter_open = false
+            if filter.type == 'price_range'
+              if filter.min_value.value != nil or filter.max_value.value != nil
+                assign filter_open = true
+              endif
+            elsif filter.active_values.size > 0 or filter_label contains 'shape' or filter_label contains 'brand'
+              assign filter_open = true
+            endif
+          -%}
+          {%- if filter.type != 'price_range' and visible_values < 2 and filter.active_values.size == 0 -%}{%- continue -%}{%- endif -%}
+          <details class="zcf-group"{% if filter_open %} open{% endif %}>
             <summary class="zcf-title">
               <span>{{ filter.label }}</span>
               <span class="zcf-chevron">{% render 'zaman-premium-icon', icon: 'chevron-down', size: 14 %}</span>
@@ -77,6 +97,7 @@
               {% when 'list', 'boolean' %}
                 <ul class="zcf-list">
                   {% for value in filter.values %}
+                    {%- if value.count == 0 and value.active == false -%}{%- continue -%}{%- endif -%}
                     <li class="zcf-item">
                       <label class="zcf-label{% if value.count == 0 and value.active == false %} zcf-label--disabled{% endif %}">
                         <input
@@ -147,9 +168,7 @@
         {% render 'collection-fallback-filters', current_tags: current_tags, show_price: false %}
       {% endif %}
       <div class="zcf-actions">
-        <button type="submit" class="zcf-apply-btn">
-          {{ 'products.facets.apply' | t }}
-        </button>
+        <button type="submit" class="zcf-apply-btn">Show results</button>
       </div>
     </form>
   </aside>
@@ -184,39 +203,54 @@
     {% endif %}
 
     <div class="zcoll-sort-bar">
-      <p class="zcoll-count">
-        Showing <strong>{{ collection.products_count }}</strong> {{ collection.title }} products
+      <p class="zcoll-count" data-zcoll-count>
+        {%- if paginate.items > 0 -%}
+          Showing <span data-zcoll-shown>{{ paginate.current_offset | plus: collection.products.size }}</span> of {{ paginate.items }}
+        {%- else -%}
+          No styles match
+        {%- endif -%}
       </p>
       <div class="zcoll-sort-wrap">
-        <label class="zcoll-sort-label" for="SortByDesktop">Sort by:</label>
+        <label class="zcoll-sort-label" for="SortByDesktop">Sort</label>
         <select id="SortByDesktop" class="zcoll-sort-select" onchange="zamanApplySort(this.value)">
           {% for option in collection.sort_options %}<option value="{{ option.value | escape }}"{% if sort_by == option.value %} selected{% endif %}>{{ option.name | escape }}</option>{% endfor %}
-  </select>
+        </select>
       </div>
     </div>
 
     {% if collection.products.size > 0 %}
-      <div class="zcoll-grid">
+      <div class="zcoll-grid" id="ZcollGrid" data-zcoll-grid>
         {% for product in collection.products %}{% render 'zaman-product-card', card_product: product, show_secondary_image: true %}
         {% endfor %}
       </div>
 
+      {% if paginate.next %}
+        <div class="zcoll-more" data-zcoll-more data-next-url="{{ paginate.next.url }}" data-total="{{ paginate.items }}">
+          <p class="zcoll-more__status" role="status" aria-live="polite" data-zcoll-status>Showing {{ paginate.current_offset | plus: collection.products.size }} of {{ paginate.items }} styles</p>
+          <div class="zcoll-more__bar" aria-hidden="true"><span style="width: {{ paginate.current_offset | plus: collection.products.size | times: 100 | divided_by: paginate.items }}%"></span></div>
+          <a class="zcoll-more__btn" href="{{ paginate.next.url }}" data-zcoll-more-btn>Show more styles</a>
+        </div>
+      {% endif %}
+
       {% if paginate.pages > 1 %}
-        <div class="zcoll-pagination">
+        {%- assign current_page_label = paginate.current_page | append: '' -%}
+        <nav class="zcoll-pagination" aria-label="Pages" data-zcoll-pagination data-current-page="{{ paginate.current_page }}">
           {% if paginate.previous %}
             <a href="{{ paginate.previous.url }}" class="zcoll-page-btn">Previous</a>
           {% endif %}
           {% for part in paginate.parts %}
             {% if part.is_link %}
               <a href="{{ part.url }}" class="zcoll-page-btn">{{ part.title }}</a>
+            {% elsif part.title == current_page_label %}
+              <span class="zcoll-page-btn zcoll-page-current" aria-current="page">{{ part.title }}</span>
             {% else %}
-              <span class="zcoll-page-btn zcoll-page-current">{{ part.title }}</span>
+              <span class="zcoll-page-gap">{{ part.title }}</span>
             {% endif %}
           {% endfor %}
           {% if paginate.next %}
             <a href="{{ paginate.next.url }}" class="zcoll-page-btn">Next</a>
           {% endif %}
-        </div>
+        </nav>
       {% endif %}
     {% else %}
       <div class="zcoll-empty">

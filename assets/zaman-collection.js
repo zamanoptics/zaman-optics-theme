@@ -56,11 +56,14 @@
     });
     form.addEventListener('input', () => form.querySelectorAll('input[type="number"]').forEach((input) => input.setCustomValidity('')));
     form.addEventListener('change', (event) => {
-      if (!event.target.matches('.zcf-tag-filter') || !event.target.checked) return;
-      // Shopify tag URLs use AND logic. One fallback value per group avoids impossible combinations.
-      event.target.closest('.zcf-group').querySelectorAll('.zcf-tag-filter').forEach((input) => {
-        if (input !== event.target) input.checked = false;
-      });
+      if (event.target.matches('.zcf-tag-filter') && event.target.checked) {
+        // Shopify tag URLs use AND logic. One fallback value per group avoids impossible combinations.
+        event.target.closest('.zcf-group').querySelectorAll('.zcf-tag-filter').forEach((input) => {
+          if (input !== event.target) input.checked = false;
+        });
+      }
+      // On desktop a ticked box applies straight away; the mobile drawer waits for "Show results".
+      if (event.target.matches('.zcf-cb') && !mobile.matches) form.requestSubmit();
     });
     sidebar.addEventListener('keydown', (event) => {
       if (!mobile.matches || !sidebar.classList.contains('zcoll-sidebar--open')) return;
@@ -74,6 +77,84 @@
     mobile.addEventListener('change', syncSidebar);
     syncSidebar();
   }
+  function initLoadMore() {
+    const more = document.querySelector('[data-zcoll-more]');
+    const grid = document.querySelector('[data-zcoll-grid]');
+    if (!more || !grid || more.dataset.initialized) return;
+    more.dataset.initialized = 'true';
+    const status = more.querySelector('[data-zcoll-status]');
+    const bar = more.querySelector('.zcoll-more__bar span');
+    const button = more.querySelector('[data-zcoll-more-btn]');
+    const shown = document.querySelector('[data-zcoll-shown]');
+    const pagination = document.querySelector('[data-zcoll-pagination]');
+    const total = Number(more.dataset.total) || 0;
+    let nextUrl = more.dataset.nextUrl;
+    let loading = false;
+    let observer;
+    document.documentElement.classList.add('zcoll-js-more');
+    // Page numbers stay as the no-JavaScript fallback, and for anyone who lands on page 2 or later.
+    if (pagination && pagination.dataset.currentPage === '1') pagination.hidden = true;
+
+    function update() {
+      const count = grid.children.length;
+      if (shown) shown.textContent = count;
+      if (bar && total) bar.style.width = Math.min(100, (count / total) * 100) + '%';
+    }
+
+    async function loadNext() {
+      if (loading || !nextUrl) return;
+      loading = true;
+      more.classList.add('is-loading');
+      status.textContent = 'Loading more styles…';
+      try {
+        const response = await fetch(nextUrl, { credentials: 'same-origin' });
+        if (!response.ok) throw new Error(response.status);
+        const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+        const items = doc.querySelectorAll('[data-zcoll-grid] > *');
+        items.forEach((item) => grid.appendChild(document.importNode(item, true)));
+        const nextMore = doc.querySelector('[data-zcoll-more]');
+        nextUrl = nextMore ? nextMore.dataset.nextUrl : null;
+        update();
+        status.textContent = 'Showing ' + grid.children.length + ' of ' + total + ' styles.';
+        if (!nextUrl) finish();
+        else {
+          button.href = nextUrl;
+          // Re-observing fires a fresh check, so a tall screen keeps filling without another scroll.
+          if (observer) { observer.unobserve(more); observer.observe(more); }
+        }
+      } catch (error) {
+        status.textContent = 'Couldn’t load more styles. Try again.';
+        if (observer) observer.disconnect();
+        more.classList.add('is-error');
+      } finally {
+        loading = false;
+        more.classList.remove('is-loading');
+      }
+    }
+
+    function finish() {
+      if (observer) observer.disconnect();
+      more.classList.add('is-done');
+      button.hidden = true;
+    }
+
+    button.addEventListener('click', (event) => {
+      event.preventDefault();
+      more.classList.remove('is-error');
+      loadNext();
+    });
+
+    if ('IntersectionObserver' in window) {
+      observer = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) loadNext();
+      }, { rootMargin: '0px 0px 800px 0px' });
+      observer.observe(more);
+    } else {
+      more.classList.add('is-manual');
+    }
+  }
+
   initCollection();
-  document.addEventListener('shopify:section:load', initCollection);
+  initLoadMore();
+  document.addEventListener('shopify:section:load', () => { initCollection(); initLoadMore(); });
 })();

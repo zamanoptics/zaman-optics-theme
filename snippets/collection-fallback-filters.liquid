@@ -9,6 +9,7 @@
   @param {boolean} [show_price] - Legacy argument; native price filters are required.
 {% enddoc %}
 {% liquid
+  assign swatches = 'black:#1d1d1f,white:#ffffff,clear:#eef3f3,silver:#c9cdd0,gray:#8a8d90,grey:#8a8d90,gunmetal:#4f5356,gold:#c9a24a,rose-gold:#d9a38f,bronze:#8c6239,brown:#7a4e2d,tortoise:#6b3f1f,red:#b3261e,pink:#e59ab0,purple:#6f4f8f,navy:#1f2f55,blue:#2f5d9e,teal:#0f766e,green:#3f6b4a,yellow:#e0b92f,orange:#d9772b,beige:#d8c3a5,dark-gray:#3a3d40,light-gray:#b8bcbf,dark-green:#2f4a3a,olive-brown:#6b5a33,blue-gradient:#3f6fa8,blue-gray-gradient:#5a6b80,brown-gradient:#a0714b,gray-gradient:#6d7073,green-gray-gradient:#56685c,purple-gray-gradient:#7d6f8e,purple-pink-gradient:#9a6f9e,blue-mirror:#3f78b5,silver-mirror:#b9c0c6,gold-mirror:#c9a24a,green-mirror:#3f8a5a,red-mirror:#c2412d,hazel:#8e6a3a,honey:#b7863b' | split: ','
   assign groups = 'Brand:|Brand|filter.p.vendor,Shape:|Frame shape|filter.p.m.custom.frame_shape,Lens:|Lens colour|filter.p.tag.lens,Color:|Frame colour|filter.v.option.color,Material:|Material|filter.p.m.custom.material,Rim:|Rim|filter.p.tag.rim,Gender:|Gender|filter.p.m.custom.gender,Size:|Size|filter.p.m.custom.size' | split: ','
   if collection.handle contains 'contact' or collection.handle contains 'lens-care'
     assign groups = 'Brand:|Brand|filter.p.vendor,Lens Type:|Lens type|filter.p.m.custom.lens_type,Wear Type:|Wear schedule|filter.p.m.custom.replacement_schedule,Tone:|Tone|filter.p.m.custom.tone,Power Range:|Power range|filter.p.tag.power,Color:|Colour|filter.v.option.color' | split: ','
@@ -40,8 +41,23 @@
         {% assign start = tag | slice: 0, prefix.size %}
         {% if start == prefix %}
           {% assign label = tag | remove_first: prefix | strip %}
+          {%- liquid
+            assign dot = ''
+            if prefix == 'Lens:' or prefix == 'Color:'
+              assign key = label | handleize
+              for pair in swatches
+                assign kv = pair | split: ':'
+                if kv[0] == key
+                  assign dot = kv[1]
+                  break
+                endif
+              endfor
+            endif
+          -%}
           <li class="zcf-item"><label class="zcf-label">
             <input type="checkbox" class="zcf-cb zcf-tag-filter" data-tag-handle="{{ tag | handleize }}" {% if current_tags contains tag %}checked{% endif %}>
+            <span class="zcf-custom-cb" aria-hidden="true"></span>
+            {%- if dot != blank -%}<span class="zcf-dot{% if key contains 'gradient' %} zcf-dot--gradient{% elsif key contains 'mirror' %} zcf-dot--mirror{% elsif key == 'tortoise' %} zcf-dot--tortoise{% endif %}" style="--dot: {{ dot }}" aria-hidden="true"></span>{%- endif -%}
             <span class="zcf-text">{{ label | escape }}</span>
           </label></li>
         {% endif %}
@@ -49,7 +65,7 @@
     {% endcapture %}
     {% assign items = items | strip %}
     {% if items != blank %}
-      <details class="zcf-group"{% if prefix == 'Brand:' or prefix == 'Shape:' or prefix == 'Lens:' or prefix == 'Lens Type:' %} open{% endif %}><summary class="zcf-title"><span>{{ parts[1] }}</span><span class="zcf-chevron">{% render 'zaman-premium-icon', icon: 'chevron-down', size: 14 %}</span></summary><ul class="zcf-list">{{ items }}</ul></details>
+      <details class="zcf-group"{% if prefix == 'Brand:' or prefix == 'Lens:' or prefix == 'Lens Type:' or items contains 'checked' %} open{% endif %}><summary class="zcf-title"><span>{{ parts[1] }}</span><span class="zcf-chevron">{% render 'zaman-premium-icon', icon: 'chevron-down', size: 14 %}</span></summary><ul class="zcf-list">{{ items }}</ul></details>
     {% endif %}
   {% endunless %}
 {% endfor %}
